@@ -1,0 +1,18 @@
+Everything in this folder is loaded only when a player asks for a keepsake. It runs on the player's own device; no picture is sent anywhere.
+
+find.onnx  U2-Net, small version (u2netp), Apache License 2.0, https://github.com/xuebinqin/U-2-Net
+           file from https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx (rembg, MIT)
+           changed for this game by Claude: takes pictures of any size, only the first of its seven answers is kept
+creature.onnx  MobileNet v2, int8, ONNX Model Zoo, Apache License 2.0, https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet
+           only used to tell whether the thing is an animal or a cuddly toy, so that a shoe gets no eyes
+ort.js, ort-load.js, ort.wasm  ONNX Runtime Web 1.31.1, Microsoft, MIT License, https://github.com/microsoft/onnxruntime
+work.js    code of this project (MIT, written by Claude, model Opus 5.6): outline to stuffed shape, rounds, stitches, dyes, button eyes
+
+Photographs to choose from, all CC0:
+1.jpg  Frog Amulet, c. 1380–1330 BCE, The Cleveland Museum of Art 1980.123, CC0, https://clevelandart.org/art/1980.123
+2.jpg  Turtle Bell Push, c. 1895–1915, The Cleveland Museum of Art 1966.473, CC0, https://clevelandart.org/art/1966.473
+3.jpg  Vessel in the Shape of a Wild Boar, 700–500 BCE or 1900s CE, The Cleveland Museum of Art 1977.42, CC0, https://clevelandart.org/art/1977.42
+4.jpg  Cat, 664–30 BCE OR 664–330 BCE, The Cleveland Museum of Art 1942.776, CC0, https://clevelandart.org/art/1942.776
+5.jpg  Bulldog, c. 1895–1915, The Cleveland Museum of Art 1966.450, CC0, https://clevelandart.org/art/1966.450
+
+Full licence texts: ../licences/

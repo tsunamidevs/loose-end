@@ -1,0 +1,8 @@
+// runs beside the game, so that the fire keeps burning while the picture is read
+import { ready, find, knit } from './keepsake.js';
+let going = null; const warm = from => going ??= ready(k => postMessage({ load: k }), from).catch(e => { going = null; throw e; }); // begins while somebody is still looking for a picture
+onmessage = async ({ data: { pic, opt, from } }) => { if (!pic) return warm(from).catch(() => {}); try { await warm(from); postMessage({ step: 'look' }); const f = await find(pic, opt.fine); const s = seen(f); postMessage({ step: 'knit', seen: s }); postMessage({ done: knit(f, opt, t => postMessage(t.depth ? { depth: deep(t.depth, f, s) } : t)) }); } catch (e) { postMessage({ error: String(e) }); } };
+// what was found, small, to show it at once: the picture and how surely each point belongs to the thing
+function seen(f) { const k = Math.min(1, 230 / Math.max(f.w, f.h)), w = Math.round(f.w * k), h = Math.round(f.h * k), d = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, j = Math.min(f.h - 1, (y + .5) / k | 0) * f.w + Math.min(f.w - 1, (x + .5) / k | 0); for (let c = 0; c < 3; c++) d[i + c] = f.rgb[j * 4 + c]; d[i + 3] = 255 * f.mask[j]; } return { w, h, d }; }
+// how thick it guesses the thing to be, for each point of that small picture: 0 at the rim, 1 where it is roundest
+function deep(at, f, { w, h }) { const d = new Float32Array(w * h); let m = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) m = Math.max(m, d[y * w + x] = at((x + .5) * f.w / w, (y + .5) * f.h / h)); return d.map(v => v / (m || 1)); }
