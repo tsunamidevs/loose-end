@@ -7,13 +7,13 @@ There are two ways, and they are not the same.
 ![Photo and knitted thing: a dog, a mug, a doll](your-photo.jpg)
 
 1. A small AI model (U2-Net, small version) marks the thing in the picture.
-2. Ordinary code works out the depth from the outline: thin at the rim, round in the middle, like a cushion. This is a guess. No AI model does this part.
+2. Ordinary code works out the depth from the outline: as if it were filled with balls, each as large as fits. Legs are knitted as round legs, a mug becomes a round mug. The back is a guess from the front. No AI model does this part.
 3. The code picks a few wools from the colours of the photo, casts on, and lays round after round of stitches.
 4. A second small model (MobileNet v2) answers one question: is it an animal or a cuddly toy? Only then may it get button eyes.
 
 The code is in `../src/keepsake.js` and `../src/keepwork.js`. In a test on an earlier build, a network that saw only the knitted figure named 14 of 20 photos. With the smaller settings for phones it was 12 of 20.
 
-The doll and the mug on the shelf were made the same way, with larger stitches, and Claude then chose calmer wools.
+The doll and the mug on the shelf were made the same way, with larger stitches, and Claude then chose calmer wools (`code/calm.py`).
 
 ## 2. Four museum things
 
@@ -22,7 +22,7 @@ The doll and the mug on the shelf were made the same way, with larger stitches, 
 1. **Photograph:** CC0, from two museums (`code/fetch-photos.py`). rembg with IS-Net removes the background (`code/cut.py`).
 2. **Shape:** TripoSR, an AI model, turns one photograph into one rough solid (`code/shape.py`). It ran on an ordinary PC's processor, 28 to 62 seconds each. The back is a guess with muddy colours.
 3. **Knitting:** code smooths the solid, casts on at one point and knits round after round at equal distances (`code/knit.py`). The colours come from the photograph, not from the AI shape.
-4. **In the game:** place, direction and wool of each stitch, 13 bytes a stitch (`code/export.py`).
+4. **In the game:** place, direction and wool of each stitch, 13 bytes a stitch (`code/export.py`). The hippopotamus stood on its front legs only, so `code/level.py` draws the hind legs down to the floor.
 
 The bird went the same way, but from a drawing made by code (`code/draw.py`).
 

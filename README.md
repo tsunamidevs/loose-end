@@ -14,7 +14,7 @@ The [film](film/loose-end.mp4) shows it in one minute, with sound.
 
 - An AI (Claude, model Opus 5.6) had the ideas, made the design and wrote the code. Two people set the goal, played it and gave feedback on each round.
 - The house, the bridge and the new house are the same stitches. Each one has a place in all three.
-- Your photo: a small AI model finds the thing in the picture. Ordinary code then works out the depth from its outline, picks the wools and knits it, round by round. No AI model makes the shape.
+- Your photo: a small AI model finds the thing in the picture. Ordinary code then works out the depth from its outline, as if it were filled with balls, each as large as fits, picks the wools and knits it, round by round. No AI model makes the shape.
 - Four things in the house began as museum photographs. There an AI model (TripoSR) made the rough solid, and code knitted over it. [See how](making/README.md).
 
 **Tools:** Claude, TripoSR, rembg with IS-Net, U2-Net (small), MobileNet v2, ONNX Runtime Web, three.js, Python with NumPy, SciPy and scikit-image, esbuild, Playwright, ffmpeg. Gemini gave opinions on film versions and made nothing in the game.
