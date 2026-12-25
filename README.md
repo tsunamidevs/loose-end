@@ -8,7 +8,7 @@
 
 Phone: joystick at the bottom left, drag to look around. Computer: W, A, S, D and drag. Nothing to install. Your photo is handled on your own device and is not sent anywhere. No tracking.
 
-The [film](film/loose-end.mp4) shows it in 52 seconds, with sound.
+The [film](film/loose-end.mp4) shows it in one minute, with sound.
 
 ## How it is made
 
