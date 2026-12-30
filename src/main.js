@@ -773,13 +773,14 @@ async function keepWork(file) { audio(); if (ac) { pat(1.2, 0); pluck(hz(67), 0,
   let pic; try { pic = await createImageBitmap(await file); } catch { return fail('I cannot open that one. Try a photo, JPG or PNG.'); } keepView(pic);
   const from = new URL('keepsake/', document.baseURI).href; // the code is fetched and started from memory: strict hosts give the page no origin, and then a worker by address is refused
   try { await keepWorker(from); } catch { return fail('My needles did not arrive. Please try again.'); }
-  const w = keep.work; let late = 0; const wait = () => { clearTimeout(late); late = setTimeout(() => { w.terminate(); keep.work = null; fail('That took too long on this device. The others are still here.'); }, 90000); }, end = () => clearTimeout(late); wait(); // 90 seconds without any sign of life
+  const w = keep.work, NO = 'This one won\u2019t knit well. Try it from the side, with one thing in the picture.'; let late = 0, look = 0, most = 90000; const wait = () => { clearTimeout(late); late = setTimeout(() => { w.terminate(); keep.work = null; look < 0 ? fail(NO, true) : fail('That took too long on this device. The others are still here.'); }, most); }, end = () => clearTimeout(late); wait(); // 90 seconds without any sign of life
   w.onerror = () => { end(); w.terminate(); keep.work = null; fail('My needles did not arrive. Please try again.'); };
   w.onmessage = ({ data: d }) => {
+    if (d.step === 'look') look = performance.now(); if (d.step === 'knit') { most = clamp((performance.now() - look) * 3, 10000, 60000); look = -1; } // looking takes longer than any one step of the knitting: a step that takes three times that will never be done
     wait();
     if (d.load !== undefined) { bar.style.width = d.load * 82 + '%'; return; }
     if (d.seen) keepGot('cut', d.seen); if (d.depth) return keepGot('depth', d.depth); if (d.wool) return keepGot('wool', d.wool); if (d.step) { if (d.step === 'look') { bar.style.width = '88%'; keepSay('work', 'Looking at it closely…'); } return; }
-    end(); if (d.error) return w.onerror(); if (d.done.fail) return fail('This one won\u2019t knit well. Try it from the side, with one thing in the picture.', true);
+    end(); if (d.error) return w.onerror(); if (d.done.fail) return fail(NO, true);
     keepGot('done', () => { keep.busy = false; keepShow(d.done); keepSay('done', 'Yours, row by row.'); $('#k .f').textContent = 'Another picture'; $('#k .n').textContent = 'Done'; });
   };
   w.postMessage({ pic, from, opt: coarse || lite ? { rows: 64, size: .43, grid: 116, fine: 288 } : { rows: 76, size: .43, grid: 138, fine: 320 } }, [pic]);
